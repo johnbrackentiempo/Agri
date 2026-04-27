@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EU Agri Policy Toolbox</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="layout">
+        <section class="controls-panel">
+          <label class="search-field">
+            <span>Find a member state</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search by country name..."
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="filter-group">
+            <p class="filter-label">Profile depth</p>
+            <div class="filter-pills" id="coverage-filter"></div>
+          </div>
+
+          <div class="schema-filter-group">
+            <div class="section-head compact">
+              <h2>Compare By</h2>
+              <span>Normalized fields</span>
+            </div>
+            <div class="schema-filters" id="schema-filters"></div>
+          </div>
+
+          <section class="roadmap-panel" id="roadmap-panel"></section>
+
+          <div class="country-list-panel">
+            <div class="section-head">
+              <h2>Member States</h2>
+              <span id="results-count"></span>
+            </div>
+            <div class="country-grid" id="country-grid"></div>
+          </div>
+        </section>
+
+        <section class="workspace-panel">
+          <section class="workspace-switcher" id="workspace-switcher"></section>
+
+          <section class="map-panel">
+            <div class="section-head">
+              <h2>Map</h2>
+              <span>Select a member state</span>
+            </div>
+            <div class="map-frame">
+              <div class="map-canvas" id="map-canvas" aria-label="EU member state map"></div>
+            </div>
+            <div class="map-legend" id="map-legend"></div>
+          </section>
+
+          <section class="compare-panel" id="compare-panel"></section>
+
+          <section class="ask-panel" id="ask-panel"></section>
+
+          <section class="market-panel" id="market-panel"></section>
+
+          <section class="detail-panel" id="detail-panel" aria-live="polite"></section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

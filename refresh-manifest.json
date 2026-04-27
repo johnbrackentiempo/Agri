@@ -1,0 +1,70 @@
+{
+  "updatedAt": "2026-04-26T09:30:00Z",
+  "sourceLabel": "Local maintenance manifest",
+  "summary": {
+    "mode": "Cached official-source toolbox",
+    "priority": "Harden top countries first, then extend live series country by country",
+    "refreshRule": "Use cached official data by default and replace with live or extracted values when a source refresh succeeds"
+  },
+  "feeds": [
+    {
+      "id": "news",
+      "label": "News & MEPs",
+      "cadence": "Daily",
+      "lastChecked": "2026-04-26T09:30:00Z",
+      "mode": "Live on localhost",
+      "status": "Ready",
+      "note": "Parliament and Commission watch routes can refresh through the local server."
+    },
+    {
+      "id": "prices",
+      "label": "Prices",
+      "cadence": "Weekly or monthly",
+      "lastChecked": "2026-04-25T18:00:00Z",
+      "mode": "Official values plus routes",
+      "status": "Mixed",
+      "note": "Priority countries have extracted values; several smaller countries still rely on official routes."
+    },
+    {
+      "id": "trade",
+      "label": "Trade Partners",
+      "cadence": "Monthly or quarterly",
+      "lastChecked": "2026-04-25T18:15:00Z",
+      "mode": "Official anchors plus analyst ranking",
+      "status": "Stable",
+      "note": "Country partner logic is in place, but more exact value and tonnage fields are the next hardening step."
+    },
+    {
+      "id": "derogations",
+      "label": "Derogations",
+      "cadence": "Weekly legal watch",
+      "lastChecked": "2026-04-25T17:45:00Z",
+      "mode": "Pinned legal records",
+      "status": "Stable",
+      "note": "Country-specific EU-law derogations are separated from generic support measures."
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer Market",
+      "cadence": "Monthly or quarterly",
+      "lastChecked": "2026-04-25T17:30:00Z",
+      "mode": "National synthesis with extracted figures",
+      "status": "Mixed",
+      "note": "The tab is usable across the EU, but some countries still need deeper numeric extraction."
+    },
+    {
+      "id": "eurostat",
+      "label": "Eurostat pilot",
+      "cadence": "Monthly data, quarterly data, annual shares",
+      "lastChecked": "2026-04-26T09:15:00Z",
+      "mode": "Live when reachable, snapshot fallback otherwise",
+      "status": "Fallback",
+      "note": "France now falls back to a bundled official snapshot when the machine cannot reach Eurostat."
+    }
+  ],
+  "workflow": [
+    "Check live routes first on localhost and keep cached data as the safe fallback.",
+    "Refresh prices, trade and consumer tabs on their own source rhythm rather than forcing one universal update cycle.",
+    "Rebuild the Risk Dashboard and Briefing views after any material source update."
+  ]
+}
